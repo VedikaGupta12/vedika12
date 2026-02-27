@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>JS Arithmetic Switch Case</title>
+    <style>
+        body { font-family: sans-serif; display: flex; justify-content: center; padding: 50px; }
+        .calculator { border: 1px solid #ccc; padding: 20px; border-radius: 8px; box-shadow: 2px 2px 12px rgba(0,0,0,0.1); }
+        input, select, button { margin: 10px 0; padding: 8px; width: 100%; box-sizing: border-box; }
+        #result { font-weight: bold; color: #2c3e50; margin-top: 15px; }
+    </style>
+</head>
+<body>
+
+<div class="calculator">
+    <h3>Arithmetic Switch Case</h3>
+    
+    <input type="number" id="num1" placeholder="Enter first number">
+    
+    <select id="operator">
+        <option value="add">Addition (+)</option>
+        <option value="subtract">Subtraction (-)</option>
+        <option value="multiply">Multiplication (*)</option>
+        <option value="divide">Division (/)</option>
+    </select>
+    
+    <input type="number" id="num2" placeholder="Enter second number">
+    
+    <button onclick="calculate()">Calculate</button>
+
+    <div id="result">Result: </div>
+</div>
+
+<script>
+    function calculate() {
+        // 1. Get values from the input fields
+        const n1 = parseFloat(document.getElementById('num1').value);
+        const n2 = parseFloat(document.getElementById('num2').value);
+        const op = document.getElementById('operator').value;
+        const resultDiv = document.getElementById('result');
+        
+        let res;
+
+        // 2. The Switch Case Logic
+        switch (op) {
+            case 'add':
+                res = n1 + n2;
+                break;
+            case 'subtract':
+                res = n1 - n2;
+                break;
+            case 'multiply':
+                res = n1 * n2;
+                break;
+            case 'divide':
+                if (n2 === 0) {
+                    res = "Error: Cannot divide by zero";
+                } else {
+                    res = n1 / n2;
+                }
+                break;
+            default:
+                res = "Invalid Operator";
+        }
+
+        // 3. Display the output
+        resultDiv.innerHTML = "Result: " + res;
+    }
+</script>
+
+</body>
+</html>
